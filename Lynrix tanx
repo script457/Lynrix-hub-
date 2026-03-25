@@ -1,0 +1,159 @@
+-- Lynrix Hub Ultimate Troll GUI
+-- Made by tanx
+
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+-- Create Window
+local Window = WindUI:CreateWindow({
+    Title = "Lynrix Hub Ultimate Troll GUI",
+    Theme = "Dark",
+    Size = UDim2.new(0, 500, 0, 400)
+})
+
+-- Tabs
+local MainTab = Window:CreateTab("Main")
+local TrollTab = Window:CreateTab("Troll Ultimate")
+local AdminTab = Window:CreateTab("Admins")
+
+local player = game.Players.LocalPlayer
+
+---------------------------------------------------
+-- MAIN TAB
+---------------------------------------------------
+
+-- ESP (Simple Highlight ESP)
+local espEnabled = false
+MainTab:CreateToggle({
+    Name = "ESP Players",
+    Callback = function(state)
+        espEnabled = state
+        for _, v in pairs(game.Players:GetPlayers()) do
+            if v ~= player and v.Character then
+                if state then
+                    local hl = Instance.new("Highlight", v.Character)
+                    hl.Name = "LynrixESP"
+                else
+                    if v.Character:FindFirstChild("LynrixESP") then
+                        v.Character.LynrixESP:Destroy()
+                    end
+                end
+            end
+        end
+    end
+})
+
+-- Fly V3
+MainTab:CreateButton({
+    Name = "Fly V3",
+    Callback = function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/YSL3xKYU"))()
+    end
+})
+
+-- Noclip
+local noclip = false
+MainTab:CreateToggle({
+    Name = "Noclip",
+    Callback = function(state)
+        noclip = state
+        game:GetService("RunService").Stepped:Connect(function()
+            if noclip and player.Character then
+                for _, v in pairs(player.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.CanCollide = false
+                    end
+                end
+            end
+        end)
+    end
+})
+
+-- Disco Fog (FE)
+MainTab:CreateButton({
+    Name = "Disco Fog (FE)",
+    Callback = function()
+        while true do
+            task.wait(0.3)
+            game.Lighting.FogColor = Color3.fromRGB(
+                math.random(0,255),
+                math.random(0,255),
+                math.random(0,255)
+            )
+        end
+    end
+})
+
+-- Big Head (FE)
+MainTab:CreateButton({
+    Name = "Big Head (FE)",
+    Callback = function()
+        if player.Character and player.Character:FindFirstChild("Head") then
+            player.Character.Head.Size = Vector3.new(5,5,5)
+        end
+    end
+})
+
+-- Infinite Jump
+MainTab:CreateToggle({
+    Name = "Infinite Jump",
+    Callback = function(state)
+        if state then
+            game:GetService("UserInputService").JumpRequest:Connect(function()
+                player.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+            end)
+        end
+    end
+})
+
+---------------------------------------------------
+-- TROLL TAB
+---------------------------------------------------
+
+-- Spam Chat
+TrollTab:CreateButton({
+    Name = "Join Team Lynrix NOW",
+    Callback = function()
+        for i = 1, 20 do
+            game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(
+                "JOIN TEAM LYNRIX NOW 🔥", "All"
+            )
+            task.wait(0.2)
+        end
+    end
+})
+
+-- Sideways World
+TrollTab:CreateButton({
+    Name = "Sideways World",
+    Callback = function()
+        workspace.CurrentCamera.CFrame = workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, math.rad(90))
+    end
+})
+
+---------------------------------------------------
+-- ADMIN TAB
+---------------------------------------------------
+
+-- Infinite Yield
+AdminTab:CreateButton({
+    Name = "Infinite Yield",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end
+})
+
+-- Nameless Admin
+AdminTab:CreateButton({
+    Name = "Nameless Admin",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"))()
+    end
+})
+
+-- Dex Explorer
+AdminTab:CreateButton({
+    Name = "Dex Explorer",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()
+    end
+})
